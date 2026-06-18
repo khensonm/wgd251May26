@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Fable and Fur</title>
+        <link rel="stylesheet" href="css/style.css" />
+
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+        <script>
+            function validateForm() {
+                var err = "";
+
+                if ($("#first").val() == "") {
+                    //alert("First name missing");
+                    err += "Please enter your first name <br>";
+                }
+
+                if ($("#last").val() == "") {
+                    //alert("Last name missing");
+                    err += "Please enter your last name <br>";
+                }
+
+                if ($("#email").val() == "") {
+                    err += "Please enter your email address <br>";
+                }
+
+                if ($("#message").val() == "") {
+                    err += "Please enter a message for us <br>";
+                }
+
+                $("#errMessage").html(err);
+            }
+
+            function thankyou() {
+                firstname = $("#first").val();
+                alert("Thank you," + firstname + "!");
+            }
+        </script>
+    </head>
+    <body>
+        <!-- HEADER -->
+        <header>
+            <div class="logo">
+                <a href="index.html"><img src="images/logo.png" /> Fantasy Doghouses for Legendary Pups </a>
+            </div>
+
+            <nav class="navbar">
+                <ul class="nav-links">
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <!-- HERO SECTION -->
+        <section class="hero-contact"></section>
+
+        <section class="headline">
+            <h1>CONTACT US</h1>
+        </section>
+
+        <br />
+
+        <section>
+            <form name="myForm" class="form" onsubmit="thankyou();">
+                <label for="first">FIRST NAME*:</label>
+                <br />
+                <input type="text" name="first" id="first" required />
+                <br />
+                <br />
+
+                <label for="last">LAST NAME*:</label>
+                <br />
+                <input type="text" name="last" id="last" required />
+                <br />
+                <br />
+
+                <label for="email">E-MAIL*:</label>
+                <br />
+                <input type="email" name="email" id="email" pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$" required />
+                <br />
+                <br />
+
+                <label for="message">TYPE YOUR MESSAGE BELOW*:</label>
+                <br />
+                <textarea id="message" name="message" rows="5" cols="50" required> </textarea>
+                <br />
+                <br />
+
+                <button class="hero-btn" onclick="validateForm()">SUBMIT</button>
+            </form>
+
+            <hr />
+            <p id="errMessage"></p>
+            <hr />
+        </section>
+
+        <!-- FOOTER -->
+        <footer>
+            <p>&copy; 2026 Kate Henson-Mack. All rights reserved.</p>
+        </footer>
+    </body>
+</html>
